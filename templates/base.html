@@ -1,0 +1,70 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Kisii University Payment Portal{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>KISII UNIVERSITY</h2>
+            <p>STUDENT PORTAL</p>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="{% url 'dashboard' %}" class="menu-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{% url 'make_payment' %}" class="menu-link">
+                <span>💳</span> Make Payment
+            </a>
+
+            <a href="{% url 'payment_history' %}" class="menu-link">
+                <span>📋</span> Payment History
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Student Payment Portal</p>
+            <small>© 2026 Kisii University</small>
+        </div>
+
+    </aside>
+
+    <div class="main-content">
+
+        <header class="topbar">
+            <h3>{% block page_heading %}Dashboard{% endblock %}</h3>
+            <span>Welcome, Student</span>
+        </header>
+
+        <main class="page-content">
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        <footer class="main-footer">
+            Kisii University | Student Payment Portal
+        </footer>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+

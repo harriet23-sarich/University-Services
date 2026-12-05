@@ -1,0 +1,87 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard | Kisii University{% endblock %}
+
+{% block content %}
+
+{% if student %}
+
+<section class="welcome">
+    <h1>Welcome, {{ student.full_name }}</h1>
+    <p>Manage your university fee payments from this portal.</p>
+</section>
+
+<section class="student-card">
+    <h2>Student Information</h2>
+
+    <p><strong>Registration Number:</strong> {{ student.registration_number }}</p>
+    <p><strong>Full Name:</strong> {{ student.full_name }}</p>
+    <p><strong>Course:</strong> {{ student.course }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+</section>
+
+<section class="fee-summary">
+    <h2>Fee Summary</h2>
+
+    <div class="summary-grid">
+        <div class="summary-card">
+            <h3>Total Fees</h3>
+            <p>KSh {{ fee.total_fees|default:"0.00" }}</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Amount Paid</h3>
+            <p>KSh {{ fee.amount_paid|default:"0.00" }}</p>
+        </div>
+
+        <div class="summary-card balance">
+            <h3>Outstanding Balance</h3>
+            <p>KSh {{ fee.balance|default:"0.00" }}</p>
+        </div>
+    </div>
+</section>
+
+<div class="actions">
+    <a href="{% url 'make_payment' %}" class="btn">Pay Fees</a>
+    <a href="{% url 'payment_history' %}?registration_number={{ student.registration_number }}" class="btn secondary">Payment History</a>
+</div>
+
+
+{% else %}
+
+<section class="student-card">
+    <h2>Access Your Student Account</h2>
+
+    <p>
+        Enter your registration number below to view your
+        student information and fee account.
+    </p>
+
+    <form method="GET" action="{% url 'dashboard' %}">
+
+        <div class="form-group">
+            <label for="registration_number">
+                Registration Number
+            </label>
+
+            <input
+                type="text"
+                id="registration_number"
+                name="registration_number"
+                placeholder="e.g. KU/2024/001"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn">
+            Access My Dashboard
+        </button>
+
+    </form>
+</section>
+
+{% endif %}
+
+
+{% endblock %}
